@@ -47,7 +47,7 @@ beyond-erp/
 └── README.md         ← you are here
 ```
 
-There is no shared package or root workspace — the two apps are fully independent.
+The two apps are independent and have their own dependencies. The root `package.json` adds convenience scripts that run them together.
 
 ---
 
@@ -74,20 +74,31 @@ See [backend/README.md](backend/README.md) for full details.
 cd frontend
 copy .env.example .env.local   # BACKEND_URL=http://localhost:4000
 npm install
-npm run dev                    # http://localhost:3000
+npm run dev                    # http://localhost:8080
 ```
 
 See [frontend/README.md](frontend/README.md) for full details.
+
+### Run both together
+
+Once both apps are installed and configured, from the repository root:
+
+```bash
+npm install
+npm run dev      # backend on 4000, frontend on 8080
+```
 
 ---
 
 ## Demo accounts
 
-| Email | Password | Role |
-|---|---|---|
-| `owner@beyonderp.local` | `Beyond@12345` | Owner (all permissions) |
-| `admin@beyonderp.local` | `Admin@12345` | Admin |
-| `manager@beyonderp.local` | `Manager@12345` | Manager |
+| Email | Role |
+|---|---|
+| `owner@beyonderp.local` | Owner (all permissions) |
+| `admin@beyonderp.local` | Admin |
+| `manager@beyonderp.local` | Manager |
+
+The local seed creates these accounts. Their passwords are set in `backend/src/seed-data.ts`. Change them before using the app anywhere outside your own machine.
 
 ---
 
