@@ -14,14 +14,21 @@ import {
   Package,
   Receipt,
   CheckCircle2,
+  Download,
   Sparkles,
   BarChart3,
   Lock,
   Globe2,
+  Send,
 } from "lucide-react";
 import { sectorDefinitions } from "@/features/erp/config";
+import { SectorPlanBadge } from "@/components/ui/SectorPlanBadge";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useTheme } from "@/contexts/ThemeContext";
+
+const DOWNLOAD_APP_URL = "https://app.beyonderpet.com/download";
+const WEB_PORTAL_URL = "https://app.beyonderpet.com/app/";
+const TELEGRAM_APP_URL = "https://t.me/Beyondetbot";
 
 export default function LandingPage() {
   const router = useRouter();
@@ -92,12 +99,23 @@ export default function LandingPage() {
             </p>
 
             <div className="hero-actions">
-              <button type="button" className="btn-primary" onClick={() => router.push("/register")}>
-                Start Free Trial
-                <ArrowRight size={16} />
-              </button>
+              <a className="btn-primary" href={DOWNLOAD_APP_URL} target="_blank" rel="noopener noreferrer">
+                <Download size={18} aria-hidden="true" />
+                Download App
+              </a>
+              <a className="btn-outline" href={WEB_PORTAL_URL} target="_blank" rel="noopener noreferrer">
+                <Globe2 size={18} aria-hidden="true" />
+                Use Web Portal
+              </a>
+              <a className="btn-outline btn-telegram" href={TELEGRAM_APP_URL} target="_blank" rel="noopener noreferrer">
+                <Send size={18} aria-hidden="true" />
+                Telegram Mini App for iOS
+              </a>
+            </div>
+            <div className="hero-explore">
               <button type="button" className="btn-link" onClick={() => router.push("/register")}>
                 Explore Sectors &amp; Demo
+                <ArrowRight size={16} aria-hidden="true" />
               </button>
             </div>
 
@@ -167,6 +185,7 @@ export default function LandingPage() {
                   className="spotlight-card"
                   onClick={() => router.push(`/register?sectorId=${spotlight.id}`)}
                 >
+                  <SectorPlanBadge sectorId={spotlight.id} />
                   <div>
                     <span className="spotlight-tag">
                       <Sparkles size={12} />
@@ -196,6 +215,7 @@ export default function LandingPage() {
                       className="sector-card"
                       onClick={() => router.push(`/register?sectorId=${sector.id}`)}
                     >
+                      <SectorPlanBadge sectorId={sector.id} />
                       <div
                         className="sector-icon"
                         style={{
@@ -227,6 +247,7 @@ export default function LandingPage() {
                     className="sector-card"
                     onClick={() => router.push(`/register?sectorId=${sector.id}`)}
                   >
+                    <SectorPlanBadge sectorId={sector.id} />
                     <div
                       className="sector-icon"
                       style={{

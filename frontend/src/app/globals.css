@@ -1948,6 +1948,7 @@ textarea:focus {
 }
 
 .sector-select-grid button {
+  position: relative;
   min-height: 176px;
   display: grid;
   align-content: start;
@@ -1977,6 +1978,23 @@ textarea:focus {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.45;
+}
+
+/* Active / Pro label in the top-right corner of a sector box */
+.sector-plan-badge {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 1;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+[data-theme="dark"] .sector-plan-badge,
+.spotlight-card .sector-plan-badge {
+  color: #4ade80;
 }
 
 .sector-pick-icon {

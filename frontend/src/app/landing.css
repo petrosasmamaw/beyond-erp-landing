@@ -235,8 +235,54 @@
           margin-top: 32px;
           display: flex;
           align-items: center;
-          gap: 18px;
+          gap: 14px;
           flex-wrap: wrap;
+        }
+
+        .hero-explore {
+          margin-top: 18px;
+        }
+
+        .btn-outline {
+          background: var(--landing-surface);
+          color: var(--landing-ink);
+          border: 1.5px solid var(--landing-border);
+          border-radius: 10px;
+          padding: 12.5px 20px;
+          text-decoration: none;
+          font-size: 14px;
+          font-weight: 700;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn-outline svg {
+          color: var(--landing-blue);
+          flex-shrink: 0;
+        }
+
+        .btn-outline:hover {
+          transform: translateY(-1px);
+          border-color: var(--landing-blue);
+        }
+
+        .btn-telegram {
+          border-color: rgba(34, 158, 217, 0.45);
+        }
+
+        .btn-telegram svg {
+          color: #229ed9;
+        }
+
+        .btn-telegram:hover {
+          border-color: #229ed9;
+        }
+
+        [data-theme="dark"] .btn-outline:not(.btn-telegram) svg {
+          color: #60a5fa;
         }
 
         .btn-primary {
@@ -245,6 +291,7 @@
           border: 0;
           border-radius: 10px;
           padding: 14px 24px;
+          text-decoration: none;
           font-size: 14px;
           font-weight: 700;
           cursor: pointer;
@@ -562,7 +609,7 @@
           background: var(--landing-surface);
           border: 1px solid var(--landing-border);
           border-radius: 20px;
-          padding: 28px;
+          padding: 34px 28px 28px;
           text-align: left;
           cursor: pointer;
           transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -1163,7 +1210,7 @@
             gap: 12px;
           }
           .hero-actions .btn-primary,
-          .hero-actions .btn-link {
+          .hero-actions .btn-outline {
             width: 100%;
             justify-content: center;
             text-align: center;

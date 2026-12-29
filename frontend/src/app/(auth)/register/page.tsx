@@ -5,6 +5,7 @@ import { ArrowLeft, ChevronRight } from "lucide-react";
 import { sectorDefinitions } from "@/features/erp/config";
 import { useApp } from "@/contexts/AppContext";
 import { Suspense, useState } from "react";
+import { SectorPlanBadge } from "@/components/ui/SectorPlanBadge";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useTheme } from "@/contexts/ThemeContext";
 
@@ -111,6 +112,7 @@ function RegisterContent() {
                 onClick={() => { setSelectedId(sector.id); setError(""); }}
                 aria-pressed={selected}
               >
+                <SectorPlanBadge sectorId={sector.id} />
                 <span className="sector-pick-icon" style={{ background: sector.tint, color: sector.color }}>
                   <i className={sector.icon} />
                 </span>
