@@ -14,7 +14,7 @@ import {
   Package,
   Receipt,
   CheckCircle2,
-  Download,
+  Monitor,
   Sparkles,
   BarChart3,
   Lock,
@@ -26,9 +26,18 @@ import { SectorPlanBadge } from "@/components/ui/SectorPlanBadge";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useTheme } from "@/contexts/ThemeContext";
 
-const DOWNLOAD_APP_URL = "https://app.beyonderpet.com/download";
-const WEB_PORTAL_URL = "https://app.beyonderpet.com/app/";
+const DOWNLOAD_APP_URL = "https://app.beyonderpet.com/beyond-shop.apk";
+// "?web=1" keeps computers on the app's own login; without it the app sends them to the old ERP login.
+const WEB_PORTAL_URL = "https://app.beyonderpet.com/app/?web=1";
 const TELEGRAM_APP_URL = "https://t.me/Beyondetbot";
+
+function AndroidIcon() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.87 3.23a11.4 11.4 0 0 0-9.82 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
+    </svg>
+  );
+}
 
 export default function LandingPage() {
   const router = useRouter();
@@ -99,17 +108,26 @@ export default function LandingPage() {
             </p>
 
             <div className="hero-actions">
-              <a className="btn-primary" href={DOWNLOAD_APP_URL} target="_blank" rel="noopener noreferrer">
-                <Download size={18} aria-hidden="true" />
-                Download App
+              <a className="btn-primary" href={DOWNLOAD_APP_URL} download>
+                <AndroidIcon />
+                <span className="btn-label">
+                  Download for Android
+                  <small>APK · ≈44 MB</small>
+                </span>
               </a>
               <a className="btn-outline" href={WEB_PORTAL_URL} target="_blank" rel="noopener noreferrer">
-                <Globe2 size={18} aria-hidden="true" />
-                Use Web Portal
+                <Monitor size={24} aria-hidden="true" />
+                <span className="btn-label">
+                  Open in browser
+                  <small>Phone or computer</small>
+                </span>
               </a>
               <a className="btn-outline btn-telegram" href={TELEGRAM_APP_URL} target="_blank" rel="noopener noreferrer">
-                <Send size={18} aria-hidden="true" />
-                Telegram Mini App for iOS
+                <Send size={24} aria-hidden="true" />
+                <span className="btn-label">
+                  Telegram Mini App
+                  <small>For iPhone (iOS)</small>
+                </span>
               </a>
             </div>
             <div className="hero-explore">

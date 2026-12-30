@@ -239,6 +239,41 @@
           flex-wrap: wrap;
         }
 
+        .hero-actions .btn-primary,
+        .hero-actions .btn-outline {
+          border-radius: 14px;
+          padding: 13px 20px;
+          gap: 12px;
+          font-size: 15px;
+          line-height: 1.25;
+        }
+
+        .hero-actions .btn-primary {
+          background: #1d4ed8;
+          border: 1.5px solid #1d4ed8;
+        }
+
+        .hero-actions .btn-outline:not(.btn-telegram) svg {
+          color: var(--landing-ink);
+        }
+
+        .hero-actions svg {
+          flex-shrink: 0;
+        }
+
+        .btn-label {
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+          white-space: nowrap;
+        }
+
+        .btn-label small {
+          font-size: 12.5px;
+          font-weight: 500;
+          opacity: 0.75;
+        }
+
         .hero-explore {
           margin-top: 18px;
         }
@@ -1212,8 +1247,7 @@
           .hero-actions .btn-primary,
           .hero-actions .btn-outline {
             width: 100%;
-            justify-content: center;
-            text-align: center;
+            justify-content: flex-start;
           }
           .sectors-side,
           .sectors-rest {
