@@ -104,7 +104,7 @@ export default function LandingPage() {
               ያስተዳድሩ
             </h1>
             <p className="hero-copy">
-              The unified ERP &amp; CRM platform for modern businesses. Automated tax filing, compliance-ready ledgers, seamless payments, and offline-first workflows.
+              Run your shop or business from your phone: sales, stock, customers and reports. We are the top Ethiopian business management system.
             </p>
 
             <div className="hero-actions">
